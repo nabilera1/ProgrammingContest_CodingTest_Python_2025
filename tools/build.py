@@ -2,6 +2,7 @@
 
     python tools/build.py            모든 문제를 검증하고 docs/data.json 을 만든다
     python tools/build.py 0402 0701  고른 문제만 검증한다 (data.json 은 만들지 않는다)
+    python tools/build.py atlas      알고리즘 도감만 검증하고 docs/atlas.json 을 만든다
 
 검증: 작은 무작위 입력 300개에서 정답 코드와 완전 탐색(brute)의 답이 같은지, 채점 입력에서 오래 걸리지 않는지 확인한다.
 """
@@ -103,12 +104,36 @@ def check_pages():
     print("본문 코드", count, "개의 결과가 원고와 같음")
 
 
+def build_atlas():
+    """도감 코드를 실행해(파일마다 check()가 들어 있다) 설명, 출력, 단계 그림을 docs/atlas.json 으로 모은다"""
+    from atlas_steps import STEPS, josa
+    result = {}
+    for path in sorted((DOCS / "atlas").glob("*.py")):
+        key, text = path.stem[:3], path.read_text(encoding="utf-8")
+        head, body = re.match(r'r"""(.*?)"""\n+(.*)', text, re.S).groups()
+        title, rest = head.split("\n\n", 1)
+        part = {k: v.strip("\n") for k, v in re.findall(r"\[(생각|그림|시간|언제|주의)\]\n(.*?)(?=\n\n\[|\Z)", rest, re.S)}
+        assert len(part) == 5, (path.name, list(part))
+        done = subprocess.run([sys.executable, "-W", "error", "-B", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+        assert done.returncode == 0, f"{path.name}\n{done.stderr}"
+        result[key] = {"file": path.name, "title": title, "idea": part["생각"].split("\n"), "fig": part["그림"],
+                       "cost": [x.split(" | ") for x in part["시간"].split("\n")], "when": part["언제"], "care": part["주의"],
+                       "out": done.stdout.rstrip(), "steps": STEPS[key]}
+    assert set(result) == set(STEPS)
+    (DOCS / "atlas.json").write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("도감", len(result), "편의 코드를 실행하고 docs/atlas.json 을 만들었습니다")
+
+
 def main():
     picked = sys.argv[1:]
+    if picked == ["atlas"]:
+        build_atlas()
+        return
     paths = [p for p in sorted((DOCS / "problems").glob("*.md")) if not picked or p.stem in picked]
     data = {p.stem: check(p) for p in paths}
     if not picked:
         check_pages()
+        build_atlas()
         data = {"problems": data, "hacks": check_hacks()}
         (DOCS / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print("docs/data.json 을 만들었습니다")

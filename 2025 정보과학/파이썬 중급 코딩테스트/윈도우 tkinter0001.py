@@ -1,3 +1,6 @@
+# 출처: https://docs.python.org/3/library/tkinter.html
+#       파이썬 공식 문서의 첫 예제(PSF 라이선스)
+
 import tkinter as tk
 # https://docs.python.org/3/library/tkinter.html
 # The tkinter package (“Tk interface”) is the standard Python interface to the Tcl/Tk GUI toolkit. Both Tk and tkinter are available on most Unix platforms,

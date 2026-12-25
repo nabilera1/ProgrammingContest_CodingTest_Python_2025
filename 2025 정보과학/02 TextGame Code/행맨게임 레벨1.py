@@ -1,3 +1,6 @@
+# 출처: https://inventwithpython.com/invent4thed/chapter8.html
+#       교수대 그림의 모양. Al Sweigart, Invent Your Own Computer Games with Python
+
 import random
 
 # 조건문·반복문·리스트·문자열 학습하기

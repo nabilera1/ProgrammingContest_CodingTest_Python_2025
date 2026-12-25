@@ -66,7 +66,7 @@ problems = [
         "desc": "'Age' 컬럼의 결측치(NaN)를 해당 컬럼의 **중앙값(Median)**으로 대체하시오.",
         "setup": "data = {'Age': [25, 30, None, 45, 30, None, 22], 'Fare': [10, 20, 15, 30, 10, 5, 12]}\ndf = pd.DataFrame(data)",
         "hint": "fillna() 메서드와 median() 메서드를 결합하여 사용하세요.",
-        "solution": "median_age = df['Age'].median()\ndf['Age'].fillna(median_age, inplace=True)\nprint(df['Age'])",
+        "solution": "median_age = df['Age'].median()\ndf['Age'] = df['Age'].fillna(median_age)\nprint(df['Age'])",
         "explanation": "중앙값은 이상치(outlier)에 덜 민감하여 평균보다 결측치 대체값으로 선호되는 경우가 많습니다."
     },
     {
@@ -135,7 +135,7 @@ problems = [
     },
     {
         "title": "문제 11: 문자열 처리 (str.split)",
-        "desc": "'Name' 컬럼에서 쉼표 뒤의 'Surname'(이름)만 추출하시오.",
+        "desc": "'Name' 컬럼에서 쉼표 앞의 성(Surname)만 추출하시오.",
         "setup": "df = pd.DataFrame({'Name': ['Kim, Jisoo', 'Park, Minho', 'Lee, Sena']})",
         "hint": ".str.split() 후 인덱싱을 사용하세요.",
         "solution": "df['Surname'] = df['Name'].str.split(', ').str[0]\nprint(df)",
@@ -152,7 +152,7 @@ problems = [
     {
         "title": "문제 13: 시계열 데이터 (Datetime)",
         "desc": "'Date' 컬럼을 datetime으로 변환하고 'Year'를 추출하시오.",
-        "setup": "df = pd.DataFrame({'Date': ['2023-01-01', '2024-03 파일 입출력-15', '2023-12-31']})",
+        "setup": "df = pd.DataFrame({'Date': ['2023-01-01', '2024-03-15', '2023-12-31']})",
         "hint": "pd.to_datetime() 변환 후 **.dt** 접근자를 사용하세요.",
         "solution": "df['Date'] = pd.to_datetime(df['Date'])\ndf['Year'] = df['Date'].dt.year\nprint(df)",
         "explanation": ".dt 접근자를 통해 년, 월, 일, 요일 등 날짜 정보를 쉽게 추출할 수 있습니다."
@@ -229,3 +229,23 @@ for i, problem in enumerate(problems):
 
 ```python
 {problem['solution']}
+```
+
+**해설:** {problem['explanation']}
+
+</details>
+"""
+    add_markdown_cell(markdown_content)
+
+    # 2. 실습 칸 (Code) - 문제에 쓰는 자료를 미리 만들어 둔다
+    add_code_cell(f"""# 실습 데이터 생성 (문제 {i + 1})
+{problem['setup']}
+
+# 아래에 코드를 작성하세요
+""")
+
+# 3. 노트북 파일로 저장한다. 이 파일을 실행한 폴더에 만들어진다
+file_name = "pandas_quiz_20.ipynb"
+with open(file_name, "w", encoding="utf-8") as f:
+    json.dump(notebook, f, ensure_ascii=False, indent=1)
+print(f"{file_name}에 문제 {len(problems)}개를 저장했습니다")

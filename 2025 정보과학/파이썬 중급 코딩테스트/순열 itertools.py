@@ -1,3 +1,6 @@
+# 출처: https://wikidocs.net/23278
+#       순열과 조합의 구분 설명
+
 import itertools
 #순서는 중요하고, 중복은 허용 안될때
 arr=list(itertools.permutations(range(1,5),2))

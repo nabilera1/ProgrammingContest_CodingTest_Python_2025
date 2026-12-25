@@ -1,3 +1,6 @@
+# 출처: https://datascience.stackexchange.com/questions/8457
+#       조각별 직선 맞추기 코드(Data Science Stack Exchange의 답변, CC BY-SA)
+
 # https://qastack.kr/datascience/8457/python-library-for-segmented-regression-a-k-a-piecewise-regression
 from scipy import optimize
 import matplotlib.pyplot as plt

@@ -1,4 +1,6 @@
-# https://super-master.tistory.com/7
+# 출처: https://super-master.tistory.com/7
+#       piecewise 함수 설명. 원문은 NumPy 공식 문서
+
 '''
 piecewise 함수 : piecewise ( 입력배열 'x'  , 조건 , 출력함수 'y(x)' )
 파이썬에서는 piecewise 라는 함수를 이용하면 손쉽게 조건부함수를 만들 수 있다.

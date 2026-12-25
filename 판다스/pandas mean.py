@@ -1,3 +1,5 @@
+# 출처: https://www.geeksforgeeks.org/how-to-use-axis0-and-axis1-in-pandas/
+#       axis 0과 1을 견주는 예제
 
 import pandas as pd
 

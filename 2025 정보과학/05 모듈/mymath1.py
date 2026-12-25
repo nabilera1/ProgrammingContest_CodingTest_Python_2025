@@ -1,37 +1,20 @@
+"""__name__으로 '직접 실행'과 '불러오기'를 구별하기
+
+    python mymath1.py       → 이 파일의 __name__ 은 "__main__"
+    import mymath1          → 이 파일의 __name__ 은 "mymath1"
+
+불러오는 쪽에서는 함수만 필요한데 확인용 출력까지 나오면 곤란합니다. 그래서 확인용 코드는 if 안에 둡니다.
+main_test1.py 를 실행해 보고, 아래 if 줄을 지운 다음 다시 실행해 차이를 살펴보세요.
+"""
+
+
 def add(a, b):
-    return a+b
+    return a + b
+
 
 def sub(a, b):
-    return a-b
+    return a - b
 
 
-
-print(add(1, 4))
-print(sub(4, 2))
-
-
-""" 다른 파일에서 
-from mymath1 import add, sub
-이렇게 사용했을 때는 아래와 같이 만들어야함. 참고"""
-#
-# if __name__ == '__main__':
-#     print(add(3, 4))
-#     print(sub(3, 4))
-
-
-
-"""
-__name__ 변수란?
-
-파이썬의 __name__ 변수는 파이썬이 내부적으로 사용하는 특별한 변수 이름이다. 
-만약 C:\doit>python mod1.py처럼 직접 mod1.py 파일을 실행할 경우, 
-mod1.py의 __name__ 변수에는 __main__ 값이 저장된다. 
-하지만 파이썬 셸이나 다른 파이썬 모듈에서 mod1을 import할 경우에는 
-mod1.py의 __name__ 변수에 mod1.py의 모듈 이름인 mod1이 저장된다.
-
->>> import mod1
->>> mod1.__name__
-'mod1'
-
-
-"""
+if __name__ == "__main__":
+    print("직접 실행했습니다:", add(1, 4), sub(4, 2))

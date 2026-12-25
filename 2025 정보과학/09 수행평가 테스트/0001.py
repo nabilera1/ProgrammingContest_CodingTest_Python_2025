@@ -337,7 +337,7 @@ def main():
             if msg:
                 print(msg)
         elif cmd == 'sell':
-            if len(parts) != 3:ㅗ
+            if len(parts) != 3:
                 print("사용법: sell <ID> <수량>")
                 continue
             try:

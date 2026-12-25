@@ -1,3 +1,6 @@
+# 출처: https://numpy.org/doc/stable/reference/generated/numpy.piecewise.html
+#       NumPy 공식 문서의 예제(BSD 라이선스). 비교 글은 저자 블로그
+
 '''
 numpy.piecewise
 numpy.piecewise(x, condlist, funclist, *args, **kw)
@@ -23,8 +26,8 @@ print(np.piecewise(x, [x < 0, x >= 0], [-1, 1]))
 f = np.piecewise(x, [x < 0, x >= 0], [lambda x: -x, lambda x: x])
 print(f, type(f))
 
-y = -2 #스칼라 값에 적용해보기기
- print(np.piecewise(y, [y < 0, y >= 0], [lambda x: -x, lambda x: x]))
+y = -2 #스칼라 값에 적용해 보기
+print(np.piecewise(y, [y < 0, y >= 0], [lambda x: -x, lambda x: x]))
 f = np.piecewise(y, [y < 0, y >= 0], [lambda x: -x, lambda x: x])
 print(f, type(f))
 

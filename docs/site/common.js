@@ -5,6 +5,7 @@ const store = { get(k, d = null) { try { return JSON.parse(localStorage.getItem(
 const scoreOf = (id) => store.get('score', {})[id] || 0;
 const setScore = (id, p) => { const s = store.get('score', {}); if (p > (s[id] || 0)) { s[id] = p; store.set('score', s); } };
 const unitOf = (id) => UNITS[+id.slice(0, 2) - 1], idsOf = (u) => [1, 2, 3].map((k) => u.id + '0' + k);
+const git = (p) => `${REPO}/blob/main/${p.split('/').map(encodeURIComponent).join('/')}`;
 const loadData = () => fetch('data.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const loadText = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
 
@@ -17,9 +18,9 @@ function balloon(x, y, r, color, score) {
 const dot = (id) => { const u = unitOf(id); return `<svg class="dot" viewBox="0 0 24 32" width="21" height="28" aria-hidden="true">${balloon(12, 13, 9.5, u.c, scoreOf(id))}</svg>`; };
 
 (() => {
-  const here = document.body.dataset.page, nav = [['home', 'index.html', '풍선'], ['guide', 'guide.html?g=contests', '2026 대회 안내'], ['contest', 'contest.html', '모의 대회'], ['hack', 'hack.html', '반례 찾기'], ['tool', 'guide.html?g=toolkit', '파이썬 도구 상자']];
+  const here = document.body.dataset.page, nav = [['home', 'index.html', '풍선'], ['atlas', 'atlas.html', '알고리즘 도감'], ['guide', 'guide.html?g=contests', '2026 대회 안내'], ['contest', 'contest.html', '모의 대회'], ['hack', 'hack.html', '반례 찾기'], ['tool', 'guide.html?g=toolkit', '파이썬 도구 상자']];
   document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">본문으로</a><header class="top"><div class="wrap"><a class="brand" href="index.html">풍선 마흔여덟 개</a><button type="button" class="menu" aria-expanded="false">메뉴</button><nav aria-label="주요 메뉴">${nav.map(([k, u, t]) => `<a href="${u}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><button type="button" class="mode"></button></div></header>`);
-  document.body.insertAdjacentHTML('beforeend', `<footer class="foot"><div class="wrap"><div><h2>저자 연락처</h2><p>김동균(<a href="mailto:nabilera1@naver.com">nabilera1@naver.com</a>)<br>웹사이트 : <a href="https://teacher.wikidocs.net/">teacher.wikidocs.net</a><br>블로그 : <a href="https://blog.naver.com/nabilera1">blog.naver.com/nabilera1</a></p></div><p><a href="guide.html?g=archive">이 자료의 뿌리와 수업 활용</a><br><a href="guide.html?g=ai">AI와 함께 연습하는 법</a><br><a href="${REPO}">깃허브 저장소</a></p></div></footer>`);
+  document.body.insertAdjacentHTML('beforeend', `<footer class="foot"><div class="wrap"><div><h2>저자 연락처</h2><p>김동균(<a href="mailto:nabilera1@naver.com">nabilera1@naver.com</a>)<br>웹사이트 : <a href="https://teacher.wikidocs.net/">teacher.wikidocs.net</a><br>블로그 : <a href="https://blog.naver.com/nabilera1">blog.naver.com/nabilera1</a></p></div><p><a href="guide.html?g=archive">이 자료의 뿌리와 수업 활용</a><br><a href="guide.html?g=sources">출처와 이용 조건</a><br><a href="guide.html?g=ai">AI와 함께 연습하는 법</a><br><a href="${REPO}">깃허브 저장소</a></p></div></footer>`);
   const menu = document.querySelector('.menu'), bar = document.querySelector('.top nav'), mode = document.querySelector('.mode'), html = document.documentElement;
   menu.addEventListener('click', () => { const on = bar.classList.toggle('open'); menu.setAttribute('aria-expanded', on); });
   const label = () => { mode.textContent = html.dataset.theme === 'dark' ? '밝은 화면' : '어두운 화면'; };

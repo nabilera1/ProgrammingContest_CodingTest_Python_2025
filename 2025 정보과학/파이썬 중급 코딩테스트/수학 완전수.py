@@ -1,28 +1,28 @@
-#완전수 구하기
-#6은 1,2,3이 약수,
-#자신을 제외한 약수의 합이 자신이 되는 수
-def isPerfect(n):
-    sum = 1
-    i = 2
-    while i * i <= n:
-        if n % i == 0:
-            sum = sum + i + n / i
-        i += 1
-    return (True if sum == n and n != 1 else False)
+"""완전수: 자기 자신을 뺀 약수의 합이 자기 자신인 수. 6 = 1 + 2 + 3, 28 = 1 + 2 + 4 + 7 + 14
 
-print("Below are all perfect numbers till 10000")
-n = 2
-for n in range(10000):
-    if isPerfect(n):
-        print(n, " is a perfect number")
+약수는 짝을 이룹니다. 28이면 (1, 28) (2, 14) (4, 7). 그래서 √n까지만 보면 됩니다.
+"""
 
-'''
-자기 자신을 제외한 모든 양의 약수들의 합이 자기 자신이 되는 자연수를 완전수라고 한다. 예를 들면, 6과 28은 완전수이다. 
-6=1+2+3 // 1,2,3은 각각 6의 약수 28=1+2+4+7+14 // 1,2,4,7,14는 각각 28의 약수
 
-입력으로 자연수 N을 받고, 출력으로 N 이하의 모든 완전수를 출력하는 코드를 작성하라.
+def divisor_sum(n):
+    """n을 뺀 약수의 합"""
+    total, d = 0, 1
+    while d * d <= n:
+        if n % d == 0:
+            total += d
+            if d != n // d:                         # 36의 6처럼 짝이 자기 자신이면 한 번만 더한다
+                total += n // d
+        d += 1
+    return total - n
 
-num= int(input("숫자를 입력하시오 : "))
-print([x for x in range(1, num+1) if x==sum(y for y in range(1, x) if x%y==0)])
 
-'''
+print([n for n in range(2, 10000) if divisor_sum(n) == n])
+
+# 여러 수를 한꺼번에 구할 때는 거꾸로 생각한다: d는 d의 모든 배수의 약수다
+limit = 10000
+table = [0] * limit
+for d in range(1, limit):
+    for m in range(2 * d, limit, d):
+        table[m] += d
+assert all(table[n] == divisor_sum(n) for n in range(1, 2000))
+print([n for n in range(2, limit) if table[n] == n])

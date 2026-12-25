@@ -1,4 +1,6 @@
-# https://medium.com/swlh/python-collections-defaultdict-dictionary-with-default-values-and-automatic-keys-305540540d2a
+# 출처: https://medium.com/swlh/python-collections-defaultdict-dictionary-with-default-values-and-automatic-keys-305540540d2a
+#       앞부분의 영어 설명과 예제의 흐름
+
 # So What exactly is DefaultDict?
 # defaultdict is a dict for all practical purpose.
 # You don’t need to learn new syntax

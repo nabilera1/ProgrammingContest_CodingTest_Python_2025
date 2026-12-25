@@ -1,3 +1,6 @@
+# 출처: https://www.w3resource.com/python/module/calendar/monthrange.php
+#       calendar.monthrange 설명
+
 from datetime import datetime
 import calendar
 d=datetime.now()
