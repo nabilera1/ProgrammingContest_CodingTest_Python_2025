@@ -1,4 +1,6 @@
-# https://pynative.com/python-list-quiz/
+# 출처: https://pynative.com/python-list-quiz/
+#       퀴즈를 소개하는 영어 문장. 아래 코드는 수업에서 쓴 것
+
 '''
 Python List Exercise.
 

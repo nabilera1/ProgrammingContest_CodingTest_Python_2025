@@ -118,7 +118,7 @@ const VIZ = (() => {
 // 수와 알파벳 뒤의 '을(를)' 같은 말을 읽는 소리에 맞게 고른다
 const josa = (s) => s.replace(/([0-9A-Z])(을\(를\)|은\(는\)|이\(가\)|\(으\)로)/g, (_, c, j) => { const end = '013678'.includes(c); return c + ({ '을(를)': '을를', '은(는)': '은는', '이(가)': '이가' }[j]?.[end ? 0 : 1] ?? ('036'.includes(c) ? '으로' : '로')); });
 
-function mountViz(box, id) {
+function mountViz(box, id, given) {
   if (id === '01') {                    // 시간 복잡도는 장면 대신 N을 직접 바꾸어 본다
     const ROW = [['O(log N)', (n) => Math.log2(n)], ['O(N)', (n) => n], ['O(N log N)', (n) => n * Math.log2(n)], ['O(N²)', (n) => n * n], ['O(N³)', (n) => n ** 3], ['O(2^N)', (n) => 2 ** n]];
     const say = (s) => (s < 0.01 ? '눈 깜짝할 사이' : s < 1 ? `${s.toFixed(2)}초` : s < 60 ? `${s.toFixed(1)}초` : s < 3600 ? `${Math.round(s / 60)}분` : s < 86400 ? `${Math.round(s / 3600)}시간` : s < 3.15e7 ? `${Math.round(s / 86400)}일` : s < 3.15e9 ? `${Math.round(s / 3.15e7)}년` : '100년 넘게');
@@ -131,7 +131,7 @@ function mountViz(box, id) {
     };
     inp.addEventListener('input', draw); draw(); return;
   }
-  const v = VIZ[id]; let f, k, timer;
+  const v = given || VIZ[id]; let f, k, timer;
   box.innerHTML = `<h2>${v.t}</h2><p class="ask">${v.ask}</p><div class="see"></div><p class="note" aria-live="polite"></p><div class="row"><button class="btn play" type="button">재생</button><button class="btn line back" type="button">이전</button><button class="btn line next" type="button">다음</button><input type="range" min="0" value="0" aria-label="장면"><button class="text new" type="button">새 입력</button></div>`;
   const $ = (s) => box.querySelector(s), bar = $('input');
   const show = (i) => { k = Math.max(0, Math.min(f.length - 1, i)); $('.see').innerHTML = f[k].html; $('.note').textContent = josa(f[k].note); bar.value = k; $('.back').disabled = k === 0; $('.next').disabled = k === f.length - 1; };
@@ -139,6 +139,6 @@ function mountViz(box, id) {
   const fresh = () => { stop(); f = v.make(); bar.max = f.length - 1; show(0); };
   $('.play').addEventListener('click', () => { if (timer) { stop(); return; } if (k === f.length - 1) show(0); $('.play').textContent = '멈춤'; timer = setInterval(() => { if (k >= f.length - 1) stop(); else show(k + 1); }, id === '10' || id === '03' ? 450 : 1300); });
   $('.back').addEventListener('click', () => { stop(); show(k - 1); }); $('.next').addEventListener('click', () => { stop(); show(k + 1); }); bar.addEventListener('input', () => { stop(); show(+bar.value); });
-  $('.new').addEventListener('click', fresh); $('.new').hidden = ['03', '09', '13', '14', '15'].includes(id);
+  $('.new').addEventListener('click', fresh); $('.new').hidden = !!given || ['03', '09', '13', '14', '15'].includes(id);
   fresh();
 }

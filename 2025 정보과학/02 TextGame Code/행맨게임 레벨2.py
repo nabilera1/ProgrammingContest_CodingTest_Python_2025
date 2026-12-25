@@ -1,3 +1,6 @@
+# 출처: https://inventwithpython.com/invent4thed/chapter8.html
+#       교수대 그림의 모양. Al Sweigart, Invent Your Own Computer Games with Python
+
 import random
 
 # 0~6까지 총 7단계 그림

@@ -38,7 +38,7 @@ section.band{padding-top:76px}.band>h2{font-size:30px;margin-bottom:8px}
 .units{list-style:none;margin:24px 0 0;padding:0}.units>li{display:grid;grid-template-columns:66px minmax(0,1.1fr) minmax(0,1.5fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
 .units .n{font:400 30px/1.1 var(--big);color:var(--ink);border-left:8px solid var(--c);padding-left:10px;white-space:nowrap}.units h3 a{color:inherit}.units h3+p{margin:2px 0 0;color:var(--soft);font-size:16px}
 .probs{list-style:none;margin:0;padding:0}.probs li{display:flex;gap:10px;align-items:center;padding:3px 0}.probs a{color:inherit;text-decoration-color:var(--line)}.probs a:hover{color:var(--link)}.probs small{margin-left:auto;color:var(--soft);font-size:15px;white-space:nowrap}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;margin-top:24px}.three h3{margin-bottom:4px}.three p{color:var(--soft);margin:0 0 6px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px;margin-top:24px}.three h3{margin-bottom:4px}.three p{color:var(--soft);margin:0 0 6px}
 .goal{margin-top:20px}
 
 /* 글 */
@@ -85,3 +85,11 @@ table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--li
 @media(max-width:860px){.menu{display:block}.top .wrap{flex-wrap:wrap;gap:4px 8px;padding:6px 0}.top nav{display:none;order:9;width:100%;flex-direction:column;gap:0;padding-bottom:8px}.top nav.open{display:flex}.top nav a{padding:10px 0}.three,.pickc{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:640px){.wrap{width:calc(100% - 32px)}body{font-size:16.5px}h1{font-size:34px}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-top:30px}.lead{font-size:18px}.viz{padding:14px 14px 10px}.c{min-width:31px;height:34px;font-size:14px}.cells>em{min-width:4.4em}.bar2{grid-template-columns:5.6em minmax(0,1fr) 6.6em;font-size:15px}section.band{padding-top:56px}.clock .end{margin-left:0}.ed{height:380px}}
 @media print{.top,.foot,.side,.viz .row,.copy,.pager{display:none!important}.book{display:block}}
+
+/* 알고리즘 도감 */
+.shelf{padding-top:52px}.shelf>h2{border-left:8px solid var(--c);padding-left:12px}.shelf ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:0 36px}.shelf li{border-top:1px solid var(--line)}.shelf li a{display:block;height:100%;padding:12px 0 14px;color:inherit;text-decoration:none}.shelf li a b{display:block;font-weight:700}.shelf li a span{color:var(--soft);font-size:16px;line-height:1.5;display:block}.shelf li a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.map td:first-child{white-space:nowrap}.map td:nth-child(2){min-width:9em}.map td:last-child{min-width:9em}.map td:last-child a{display:block}.find{width:min(420px,100%);min-height:46px;border:2px solid var(--ink);border-radius:23px;background:var(--bg);padding:6px 20px;margin:8px 0 4px}
+.fig{margin:0;padding:18px 22px;background:var(--tint);border-radius:10px;overflow-x:auto;font:15px/1.5 var(--code)}
+.lab .ed{height:min(620px,70vh)}.lab{max-width:none;margin-top:12px}.atlas .set{max-width:none}.atlas .doc h2{margin:44px 0 10px}
+@media(max-width:640px){.lab .ed{height:440px}.fig{font-size:13px;padding:14px}}
+@media(max-width:640px){.map table{min-width:0}.map thead{display:none}.map tr,.map td{display:block;border:0;padding:0}.map tbody tr{border-bottom:1px solid var(--line);padding:12px 0}.map td:last-child a{display:inline-block;margin-right:14px;font-size:15px}.map [hidden]{display:none!important}}

@@ -1,3 +1,6 @@
+# 출처: https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html
+#       NumPy 공식 문서의 설명과 예제(BSD 라이선스)
+
 '''
 참고
 https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html

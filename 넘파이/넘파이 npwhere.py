@@ -1,4 +1,5 @@
-# https://codetorial.net/numpy/functions/numpy_where.html
+# 출처: https://codetorial.net/numpy/functions/numpy_where.html
+#       numpy.where 설명 문장과 예제
 
 '''
 numpy.where 함수는

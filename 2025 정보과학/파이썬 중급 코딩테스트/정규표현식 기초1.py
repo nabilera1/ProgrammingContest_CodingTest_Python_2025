@@ -1,3 +1,6 @@
+# 출처: https://www.pythontutorial.net/advanced-python/python-none/
+#       None과 비교할 때 is를 쓰는 까닭
+
 import re
 
 p = re.compile('[A-Za-z]+')

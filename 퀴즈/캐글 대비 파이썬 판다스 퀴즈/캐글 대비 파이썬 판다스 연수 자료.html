@@ -123,7 +123,7 @@ df = pd.DataFrame(data)
                 <span class="answer-label">✅ 답 (코드):</span>
                 <pre>
 median_age = df['Age'].median()
-df['Age'].fillna(median_age, inplace=True)
+df['Age'] = df['Age'].fillna(median_age)
 print(df['Age'])
                 </pre>
                 <span class="explanation-label">💡 설명:</span>

@@ -1,4 +1,5 @@
-# https://ioi2025.bo/tasks
+# 출처: https://ioi2025.bo/tasks
+#       IOI 2025 연습 문제 aplusb(CC BY). 풀이는 수업에서 쓴 것
 
 '''
 The IOI 2025 tasks are published under the Creative Commons Attribution license (CC-BY) license.

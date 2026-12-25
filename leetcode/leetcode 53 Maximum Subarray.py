@@ -1,3 +1,5 @@
+# 출처: https://leetcode.com/problems/maximum-subarray/
+#       문제. 풀이는 수업에서 쓴 것
 
 class Solution:
     def maxSubArray(self, arr: list[int]) -> int:
