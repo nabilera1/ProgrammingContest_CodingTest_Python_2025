@@ -1,5 +1,0 @@
-apple
-banana
-grape
-orange
-melon

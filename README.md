@@ -23,7 +23,16 @@
 | `tools/build.py` | 모든 문제와 도감을 검증하고 `docs/data.json`, `docs/atlas.json`을 만드는 도구 |
 | `tools/atlas_steps.py` | 도감의 단계 그림을 만드는 코드 |
 | `출처.md` | 다른 곳에서 가져온 자료의 출처와 이용 조건 |
-| 그 밖의 폴더 | 2024~2026년 수업에서 쓴 원본 자료. 사이트에는 배포되지 않습니다 |
+| `2024 파이썬 자료구조 알고리즘/`, `파이썬 코딩테스트 예제/`, `백준 acmicpc_net/`, `leetcode/`, `ioi/`, `Jupyter_notebook/` | 수업에서 쓴 원본 코드. 사이트에는 배포되지 않습니다 |
+
+## 함께 보는 저장소
+
+이 저장소에 함께 있던 다른 과목의 자료는 나누어 옮겼습니다.
+
+| 저장소 | 내용 |
+| --- | --- |
+| [정보과학 파이썬 교실](https://github.com/nabilera1/informatics-python-class) | 함수, 자료구조, 예외, 파일, 클래스, 텍스트 게임 |
+| [데이터 과학 교실](https://github.com/nabilera1/data-science-class) | 넘파이, 판다스, 그래프, 회귀, 판다스 20제 |
 
 ## 문제를 고치거나 더할 때
 
